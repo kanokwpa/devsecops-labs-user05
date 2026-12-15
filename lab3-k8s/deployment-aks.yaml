@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secured-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: my-container
+        image: acrdevsecopslab.azurecr.io/user05/app-good:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        volumeMounts:
+        - mountPath: /tmp/log
+          name: log-volume
+        securityContext:
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65534
+          allowPrivilegeEscalation: false
+          capabilities: 
+            drop: ["ALL"] 
+          seccompProfile: 
+            type: RuntimeDefault 
+      volumes:
+      - name: log-volume
+        emptyDir: {}
