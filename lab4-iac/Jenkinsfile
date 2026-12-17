@@ -66,7 +66,7 @@ pipeline {
             }
         }
 
-        stage('Execute') {
+        stage('Apply') {
             steps {
                 dir('lab4-iac') {
                     sh 'terraform apply -input=false tf.plan'
